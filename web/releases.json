@@ -1,0 +1,20 @@
+{
+  "rethinkify": {
+    "schema": 1,
+    "product": "rethinkify",
+    "name": "Rethinkify 1.0.0",
+    "version": "1.0.0",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-11T16:00:28Z",
+    "files": {
+      "rethinkify_1.0.0_amd64.deb": {
+        "bytes": 5636326,
+        "sha256": "b169ea7a1a19a2d45d50a28c13af743fff51c54c66d00b265cb23295788d9092"
+      },
+      "rethinkify-1.0.0-windows-x64-setup.exe": {
+        "bytes": 2601576,
+        "sha256": "63f16fe925dd91c19b9c8ef7e8bf196511a2f16bc33a772d6b2a87fb556ba5ec"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{% import "_site_menu.html" as site_menu %}
+<!DOCTYPE html>
+<html lang="en" data-site="rethinkify">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ code }} &mdash; {{ title }} | Rethinkify</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="{{ static_url('logo.svg') }}" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="{{ static_url('rethinkify.css') }}">
+    {{ site_menu.identity_css() }}
+</head>
+<body>
+    <div id="content">
+        <header class="header">
+            <a class="brand" href="/">
+                <img src="{{ static_url('logo.svg') }}" alt="" width="40" height="40">
+                <span>Rethinkify</span>
+            </a>
+        </header>
+        <main id="main">
+            <section class="section about-section" aria-labelledby="error-heading">
+                <h1 id="error-heading">{{ title }} ({{ code }})</h1>
+                <p>{{ message }}</p>
+                <p><a href="/">Back to Rethinkify</a></p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

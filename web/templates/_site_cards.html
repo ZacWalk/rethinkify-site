@@ -1,0 +1,33 @@
+{% set cards = [
+  ('diffractor', 'Diffractor', 'https://diffractor.com/', 'diffractor.com', 'diffractor.webp', 400, 400,
+   'Windows and Linux desktop app to view, tag and search photos and videos.'),
+  ('64ready', '64Ready', 'https://64ready.com/', '64ready.com', '64ready-logo.svg', 392, 499,
+   'Online JavaScript Commodore 64 emulator. Run programs or watch the hardware at work, all in the browser.'),
+  ('alphagalactica', 'Alpha Galactica', 'https://alphagalactica.com/', 'alphagalactica.com', 'alpha-galactica-logo.svg', 512, 512,
+   'Independent research on technology stocks, the themes behind them and what changed in the market.'),
+  ('oldthinkpad', 'OldThinkPad', 'https://oldthinkpad.com/', 'oldthinkpad.com', 'oldthinkpad-701c.webp', 320, 320,
+   'A field guide to vintage IBM ThinkPads, from the 700C to the 770, with a searchable library of original manuals and brochures.'),
+  ('rethinkify', 'Rethinkify', 'https://rethinkify.com/', 'rethinkify.com', 'rethinkify-logo.svg', 100, 100,
+   'Native desktop app to review AI-written code, visualise large codebases and evaluate code quality.')
+] %}
+{% set zacwalk_card = ('zacwalk', 'ZacWalk', 'https://zacwalk.com/', 'zacwalk.com', 'zacwalk-portrait.svg', 96, 96,
+                       'The stories behind my software, from desktop photo tools to compilers and emulators.') %}
+{% set art_dir = card_art_dir | default('site-cards') %}
+<ul class="site-grid" role="list">
+  {% for entry in cards %}
+    {% set theme, name, href, domain, image, width, height, description = zacwalk_card if entry[0] == site_to_replace else entry %}
+    <li class="site-card" data-site="{{ theme }}">
+      <a class="site-card-link" href="{{ href }}" aria-labelledby="site-card-{{ theme }}-title">
+        <div class="site-card-image">
+          <img src="{{ url_for('static', filename=art_dir ~ '/' ~ image, v={'diffractor': '7519eecde1', '64ready': '434aad57e9', 'alphagalactica': 'c5bc8a0bce', 'oldthinkpad': 'ff6617308b', 'rethinkify': '4e13237b0a', 'zacwalk': '74a1f1d777'}[theme]) }}" alt="{{ name }} artwork"
+               width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async">
+        </div>
+        <div class="site-card-body">
+          <h3 class="site-card-title" id="site-card-{{ theme }}-title">{{ name }}</h3>
+          <p class="site-card-desc">{{ description }}</p>
+          <span class="site-card-cta">{{ domain }}</span>
+        </div>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
