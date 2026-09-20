@@ -63,9 +63,21 @@
           {% if release and release.version %}"softwareVersion": {{ release.version | tojson }},{% endif %}
           {% if release and release.published_at %}"dateModified": {{ release.published_at | tojson }},{% endif %}
           {% if release and release.setup %}"downloadUrl": "https://rethinkify.com/rethinkify-setup.exe",{% endif %}
+          "isAccessibleForFree": true,
           "license": "https://opensource.org/licenses/MIT",
           "url": "https://rethinkify.com/",
+          "sameAs": "https://github.com/ZacWalk/rethinkify",
+          "softwareHelp": "https://github.com/ZacWalk/rethinkify/issues",
           "image": "https://rethinkify.com{{ static_url('social-card.png') }}",
+          "screenshot": [
+            "https://rethinkify.com{{ static_url('screenshots/explore-health.png') }}",
+            "https://rethinkify.com{{ static_url('screenshots/review-queue.png') }}",
+            "https://rethinkify.com{{ static_url('screenshots/explore-changes.png') }}",
+            "https://rethinkify.com{{ static_url('screenshots/explore-hotspots.png') }}",
+            "https://rethinkify.com{{ static_url('screenshots/explore-dsm.png') }}",
+            "https://rethinkify.com{{ static_url('screenshots/explore-deps.png') }}",
+            "https://rethinkify.com{{ static_url('screenshots/explore-map.png') }}"
+          ],
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -120,7 +132,7 @@
                             <source srcset="{{ static_url('screenshots/explore-health.webp') }}" type="image/webp">
                             <img src="{{ static_url('screenshots/explore-health.png') }}"
                                  alt="Rethinkify Explore view displaying a multi-repository Code Health treemap beside the live Code Timeline, Sidebar Health map, health bands, and detected Projects"
-                                 width="1600" height="1000" fetchpriority="high" decoding="async">
+                                 width="1600" height="1000" fetchpriority="high">
                         </picture>
                     </a>
                     <figcaption>Multi-repo Code Health map (1&ndash;10) beside the live Code Timeline, Sidebar Health map, health bands, 8-week activity, and detected Projects.</figcaption>
@@ -290,6 +302,7 @@ cmake --preset linux-release &amp;&amp; cmake --build --preset linux-release</co
                     <li><a href="https://github.com/ZacWalk/rethinkify/blob/master/docs/review.md">What the review looks for</a></li>
                     <li><a href="https://github.com/ZacWalk/rethinkify/blob/master/docs/design.md">Architecture &amp; design notes</a></li>
                     <li><a href="https://github.com/ZacWalk/rethinkify/blob/master/docs/mcp.md">MCP server documentation</a></li>
+                    <li><a href="/legal">Legal &amp; privacy</a></li>
                 </ul>
             </section>
 

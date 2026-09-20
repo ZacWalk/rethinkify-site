@@ -70,6 +70,10 @@ class PageTests(unittest.TestCase):
             if tag == "img" and "/static/screenshots/" in str(attrs.get("src"))
         ]
         self.assertEqual(len(images), 7)
+        hero = images[0]
+        self.assertIn("explore-health.png", str(hero.get("src")))
+        self.assertEqual(hero.get("fetchpriority"), "high")
+        self.assertNotIn("decoding", hero)
         for image in images:
             with self.subTest(src=image["src"]):
                 self.assertTrue(image.get("alt"))
@@ -94,6 +98,7 @@ class PageTests(unittest.TestCase):
             [
                 "https://diffractor.com/",
                 "https://64ready.com/",
+                "https://imagewalker.com/",
                 "https://alphagalactica.com/",
                 "https://oldthinkpad.com/",
                 "https://zacwalk.com/",
@@ -243,20 +248,30 @@ class PageTests(unittest.TestCase):
             exe_redirect.headers["Location"],
             "https://github.com/ZacWalk/rethinkify/releases/download/v1.0.0/rethinkify-1.0.0-setup.exe",
         )
+        self.assertEqual(exe_redirect.headers.get("Cache-Control"), "public, max-age=3600")
+        self.assertEqual(exe_redirect.headers.get("X-Robots-Tag"), "noindex, nofollow")
         self.assertEqual(zip_redirect.status_code, 302)
         self.assertEqual(
             zip_redirect.headers["Location"],
             "https://github.com/ZacWalk/rethinkify/releases/download/v1.0.0/rethinkify-1.0.0-portable.zip",
         )
+        self.assertEqual(zip_redirect.headers.get("Cache-Control"), "public, max-age=3600")
+        self.assertEqual(zip_redirect.headers.get("X-Robots-Tag"), "noindex, nofollow")
         self.assertEqual(setup_redirect.status_code, 302)
         self.assertEqual(deb_redirect.status_code, 302)
         self.assertEqual(
             deb_redirect.headers["Location"],
             "https://github.com/ZacWalk/rethinkify/releases/download/v1.0.0/rethinkify_1.0.0_amd64.deb",
         )
+        self.assertEqual(deb_redirect.headers.get("Cache-Control"), "public, max-age=3600")
+        self.assertEqual(deb_redirect.headers.get("X-Robots-Tag"), "noindex, nofollow")
         self.assertEqual(
             setup_redirect.headers["Location"],
             "https://github.com/ZacWalk/rethinkify/releases/download/v1.0.0/rethinkify-1.0.0-setup.exe",
+        )
+        self.assertEqual(setup_redirect.headers.get("Cache-Control"), "no-cache")
+        self.assertEqual(
+            setup_redirect.headers.get("X-Robots-Tag"), "noindex, nofollow"
         )
         self.assertEqual(missing.status_code, 404)
 
@@ -271,11 +286,22 @@ class PageTests(unittest.TestCase):
         nodes = {item["@type"]: item for item in graph}
         self.assertEqual(nodes["WebSite"]["@id"], "https://rethinkify.com/#website")
         self.assertEqual(nodes["WebSite"]["author"], {"@id": "https://zacwalk.com/#zac"})
-        self.assertEqual(nodes["SoftwareApplication"]["@id"], "https://rethinkify.com/#app")
+        app_node = nodes["SoftwareApplication"]
+        self.assertEqual(app_node["@id"], "https://rethinkify.com/#app")
         self.assertEqual(
-            nodes["SoftwareApplication"]["offers"],
+            app_node["offers"],
             {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         )
+        self.assertIs(app_node["isAccessibleForFree"], True)
+        self.assertEqual(app_node["sameAs"], "https://github.com/ZacWalk/rethinkify")
+        self.assertEqual(
+            app_node["softwareHelp"], "https://github.com/ZacWalk/rethinkify/issues"
+        )
+        self.assertEqual(len(app_node["screenshot"]), 7)
+        for shot_url in app_node["screenshot"]:
+            self.assertTrue(
+                shot_url.startswith("https://rethinkify.com/static/screenshots/")
+            )
         self.assertEqual(nodes["Person"]["@id"], "https://zacwalk.com/#zac")
 
     def test_published_release_manifest_is_valid(self) -> None:
@@ -316,6 +342,7 @@ class PageTests(unittest.TestCase):
         health = self.client.get("/health", base_url="https://www.rethinkify.com")
         self.assertEqual(health.status_code, 200)
         self.assertEqual(health.get_data(as_text=True), "ok")
+        self.assertEqual(health.headers.get("Cache-Control"), "no-store")
 
         csp = self.response.headers.get("Content-Security-Policy", "")
         self.assertIn("default-src 'none'", csp)
@@ -327,13 +354,24 @@ class PageTests(unittest.TestCase):
             self.assertIn("Sitemap: https://rethinkify.com/sitemap.xml", body)
             self.assertIn("Disallow: /health", body)
             self.assertIn("Disallow: /ver", body)
+            self.assertIn("Disallow: /download/", body)
 
         with self.client.get("/sitemap.xml") as sitemap:
             self.assertEqual(sitemap.status_code, 200)
             root = ElementTree.fromstring(sitemap.get_data())
             self.assertEqual(
                 [node.text for node in root.iter() if node.tag.endswith("}loc")],
-                ["https://rethinkify.com/"],
+                ["https://rethinkify.com/", "https://rethinkify.com/legal"],
+            )
+            self.assertEqual(
+                [node.text for node in root.iter() if node.tag.endswith("}lastmod")],
+                ["2026-12-11", "2026-12-12"],
+            )
+            self.assertFalse(
+                any(
+                    node.tag.endswith(("}changefreq", "}priority"))
+                    for node in root.iter()
+                )
             )
 
         missing = self.client.get("/does-not-exist")
@@ -341,6 +379,61 @@ class PageTests(unittest.TestCase):
         missing_html = missing.get_data(as_text=True)
         self.assertIn("Page not found", missing_html)
         self.assertIn('name="robots" content="noindex, follow"', missing_html)
+
+    def test_legal_page_says_no_code_is_uploaded_and_what_is_sent(self) -> None:
+        self.assertIn(("a", {"href": "/legal"}), self.page.elements)
+        response = self.client.get("/legal")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(
+            "default-src 'none'", response.headers.get("Content-Security-Policy", "")
+        )
+        html = response.get_data(as_text=True)
+        page = PageParser()
+        page.feed(html)
+        self.assertEqual(sum(tag == "h1" for tag, _ in page.elements), 1)
+        self.assertEqual(
+            [attrs.get("id") for tag, attrs in page.elements if tag == "main"], ["main"]
+        )
+        self.assertIn(
+            ("link", {"rel": "canonical", "href": "https://rethinkify.com/legal"}),
+            page.elements,
+        )
+        found = re.search(r"<title>(.*?)</title>", html, re.S)
+        assert found is not None
+        self.assertEqual(unescape(found.group(1)), "Legal & Privacy | Rethinkify")
+        text = unescape(re.sub(r"\s+", " ", html))
+        # The commands Rethinkify names, so the page tells a user what to turn off.
+        for fact in (
+            "No local code files are ever uploaded.",
+            "Help > Check for Updates",
+            "Review > Check New Dependencies Online",
+            "Help > Send Crash Reports",
+            "a crash is reported automatically by the next start",
+            "older than 30 days",
+            "help@diffractor.com",
+            "MIT License",
+        ):
+            with self.subTest(fact=fact):
+                self.assertIn(fact, text)
+
+    def test_html_pages_set_cache_control_etag_and_legal_slash_redirects(
+        self,
+    ) -> None:
+        expected_cc = "public, max-age=300, stale-while-revalidate=86400"
+        for path in ("/", "/legal"):
+            with self.subTest(path=path):
+                first = self.client.get(path)
+                self.assertEqual(first.status_code, 200)
+                self.assertEqual(first.headers.get("Cache-Control"), expected_cc)
+                etag = first.headers.get("ETag")
+                self.assertTrue(etag)
+                second = self.client.get(path, headers={"If-None-Match": etag})
+                self.assertEqual(second.status_code, 304)
+                self.assertEqual(second.headers.get("Cache-Control"), expected_cc)
+
+        legal_slash = self.client.get("/legal/")
+        self.assertEqual(legal_slash.status_code, 301)
+        self.assertEqual(legal_slash.headers["Location"], "/legal")
 
 
 if __name__ == "__main__":

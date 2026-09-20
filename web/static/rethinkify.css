@@ -1,6 +1,6 @@
 :root {
     color-scheme: dark;
-    /* Palette derived from Rethinkify's R logo (logo.svg). */
+    /* Dark slate surfaces with blue and warm-amber accents. */
     --bg-primary: #15181f;
     --bg-secondary: #1b2029;
     --bg-elevated: #222730;

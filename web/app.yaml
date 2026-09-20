@@ -1,6 +1,6 @@
 runtime: python313
 
-entrypoint: gunicorn -b :$PORT main:app
+entrypoint: gunicorn -b :$PORT --workers 1 --threads 8 --timeout 30 main:app
 
 automatic_scaling:
   max_instances: 2
@@ -11,9 +11,22 @@ handlers:
   http_headers:
     X-Content-Type-Options: nosniff
     Referrer-Policy: strict-origin-when-cross-origin
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
   secure: always
   redirect_http_response_code: 301
-  expiration: "7d"
+  expiration: "30d"
+
+- url: /favicon\.ico
+  static_files: static/favicon.ico
+  upload: static/favicon\.ico
+  mime_type: image/x-icon
+  http_headers:
+    X-Content-Type-Options: nosniff
+    Referrer-Policy: strict-origin-when-cross-origin
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
+  secure: always
+  redirect_http_response_code: 301
+  expiration: "30d"
 
 - url: /BingSiteAuth\.xml
   static_files: static/BingSiteAuth.xml
@@ -22,8 +35,10 @@ handlers:
   http_headers:
     X-Content-Type-Options: nosniff
     Referrer-Policy: strict-origin-when-cross-origin
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
   secure: always
   redirect_http_response_code: 301
+  expiration: "1d"
 
 - url: /robots\.txt
   static_files: static/robots.txt
@@ -32,8 +47,10 @@ handlers:
   http_headers:
     X-Content-Type-Options: nosniff
     Referrer-Policy: strict-origin-when-cross-origin
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
   secure: always
   redirect_http_response_code: 301
+  expiration: "1d"
 
 - url: /sitemap\.xml
   static_files: static/sitemap.xml
@@ -42,8 +59,10 @@ handlers:
   http_headers:
     X-Content-Type-Options: nosniff
     Referrer-Policy: strict-origin-when-cross-origin
+    Strict-Transport-Security: max-age=31536000; includeSubDomains
   secure: always
   redirect_http_response_code: 301
+  expiration: "1d"
 
 - url: /.*
   script: auto

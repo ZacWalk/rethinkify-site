@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /health
 Disallow: /ver
+Disallow: /download/
 
 Sitemap: https://rethinkify.com/sitemap.xml

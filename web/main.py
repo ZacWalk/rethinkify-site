@@ -15,6 +15,7 @@ from flask import (
     Response,
     abort,
     jsonify,
+    make_response,
     redirect,
     render_template,
     request,
@@ -238,14 +239,38 @@ def _current_release(releases: dict) -> dict | None:
     return info
 
 
+def _cached_html(html: str) -> Response:
+    response = make_response(html)
+    response.headers["Cache-Control"] = (
+        "public, max-age=300, stale-while-revalidate=86400"
+    )
+    response.add_etag()
+    return response.make_conditional(request)
+
+
 @app.get("/")
-def index() -> str:
-    return render_template("index.html", release=_current_release(_releases()))
+def index() -> Response:
+    return _cached_html(
+        render_template("index.html", release=_current_release(_releases()))
+    )
+
+
+@app.get("/legal")
+def legal() -> Response:
+    """The legal notice, licence and privacy statement: what Rethinkify sends."""
+    return _cached_html(render_template("legal.html"))
+
+
+@app.get("/legal/")
+def legal_slash() -> ResponseReturnValue:
+    return redirect("/legal", code=301)
 
 
 @app.get("/health")
-def health() -> tuple[str, int]:
-    return "ok", 200
+def health() -> Response:
+    response = make_response("ok", 200)
+    response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 @app.get("/ver")
@@ -285,6 +310,7 @@ def ver() -> Response:
         }
     )
     response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
 
     if report_future is not None:
         try:
@@ -296,22 +322,26 @@ def ver() -> Response:
 
 
 @app.get("/rethinkify-setup.exe")
-def setup_download() -> ResponseReturnValue:
+def setup_download() -> Response:
     """Root-level setup redirect for Rethinkify's in-app updater."""
     release = _current_release(_releases())
     if not release or not isinstance(release.get("setup"), dict):
         abort(404)
-    return download(str(release["setup"]["name"]))
+    response = download(str(release["setup"]["name"]))
+    response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 @app.get("/download/<name>")
-def download(name: str) -> ResponseReturnValue:
+def download(name: str) -> Response:
     """Send a stable rethinkify.com download link to the current GitHub release asset."""
     for release in _releases().values():
         if isinstance(release, dict) and name in (release.get("files") or {}):
-            return redirect(
-                _RELEASE_DOWNLOAD.format(tag=release["tag"], name=name), code=302
-            )
+            target = _RELEASE_DOWNLOAD.format(tag=release["tag"], name=name)
+            response = make_response(redirect(target, code=302))
+            response.headers["Cache-Control"] = "public, max-age=3600"
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
+            return response
     abort(404)
 
 

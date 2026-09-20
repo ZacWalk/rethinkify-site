@@ -51,6 +51,7 @@ class VersionCheckTests(unittest.TestCase):
 
         self.assertEqual(resp.status_code, 200)
         self.assertEqual(resp.headers.get("Cache-Control"), "no-store")
+        self.assertEqual(resp.headers.get("X-Robots-Tag"), "noindex, nofollow")
         self.assertEqual(resp.get_json(), {"current_version": "", "action": "none"})
         self.assertEqual(setup.status_code, 404)
         schedule.assert_called_once_with({"v": "0.1.0"})
@@ -72,6 +73,7 @@ class VersionCheckTests(unittest.TestCase):
 
         self.assertEqual(older.status_code, 200)
         self.assertEqual(older.headers.get("Cache-Control"), "no-store")
+        self.assertEqual(older.headers.get("X-Robots-Tag"), "noindex, nofollow")
         self.assertEqual(
             older.get_json(), {"current_version": "1.0.2", "action": "update"}
         )
