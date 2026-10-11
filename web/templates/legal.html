@@ -49,28 +49,22 @@
                             Rethinkify for download from <a href="https://github.com/ZacWalk/rethinkify/releases">Rethinkify's
                             GitHub releases</a>.</p>
                         <p>Rethinkify is free software. Its source code is published under the
-                            <a href="https://github.com/ZacWalk/rethinkify/blob/master/LICENSE">MIT License</a> and is provided
-                            as is, without warranty of any kind. It links <a href="https://github.com/ZacWalk/libdesktop">libdesktop</a>,
-                            under the Mozilla Public License 2.0; the
+                            <a href="https://github.com/ZacWalk/rethinkify/blob/master/LICENSE">Mozilla Public License 2.0</a>
+                            and is provided as is, without warranty of any kind; version 1.0.0 was released under the MIT License.
+                            It links <a href="https://github.com/ZacWalk/libdesktop">libdesktop</a>, under the same licence; the
                             <a href="https://github.com/ZacWalk/rethinkify#license">License section of its README</a> lists the
                             rest.</p>
                     </section>
 
                     <section data-reading="panel" aria-labelledby="privacy-heading">
                         <h2 id="privacy-heading">Privacy</h2>
-                        <p>No local code files are ever uploaded. Rethinkify reads and reviews your projects on your computer.
+                        <p>No local code files are ever uploaded. Rethinkify reads your projects on your computer.
                             Personal information is not sold or traded.</p>
                         <p>Rethinkify connects to the internet only for these:</p>
                         <ul>
-                            <li><b>Update checks</b> &mdash; each time it starts, and when you choose
-                                <b>Help &gt; Check for Updates</b>, Rethinkify asks rethinkify.com whether a newer release is
-                                out, sending its version, whether this is its first run, and the operating system and its
-                                release, the processor architecture and how Rethinkify was installed. rethinkify.com passes
-                                these on to diffractor.com, which keeps daily counts of them. Nothing about your projects or
-                                code is sent.</li>
-                            <li><b>New dependencies</b> &mdash; only while <b>Review &gt; Check New Dependencies Online</b> is on,
-                                which it is not unless you turn it on, the names of the dependencies a change adds are looked up
-                                on crates.io, npm, PyPI or NuGet.</li>
+                            <li><b>Update checks</b> &mdash; when it starts, at most once a day, and when you choose
+                                <b>Help &gt; Check for Updates</b>, Rethinkify asks GitHub for its latest release. Nothing about
+                                your projects or code is sent, and it never downloads or installs a release itself.</li>
                             <li><b>Crash reports</b> &mdash; while <b>Help &gt; Send Crash Reports</b> is on, as it is unless you
                                 turn it off, a crash is reported automatically by the next start, to the Diffractor support
                                 service at diffractor.com. A report holds what crashed and where, the Rethinkify release, the
@@ -79,8 +73,12 @@
                                 crashed. No code files are sent with it, but the log names files and folders, and the minidump
                                 can hold fragments of what Rethinkify was reading when it crashed, so a report should not be
                                 assumed to be anonymous. Your account name is taken out of the file paths in the report and the
-                                log.</li>
+                                log. Turning the setting off also deletes any report still waiting to be sent.</li>
                         </ul>
+                        <p>The earlier version 1.0.0 checks for updates at rethinkify.com instead, sending its version, whether
+                            this is its first run, and the operating system, processor architecture and how it was installed.
+                            rethinkify.com passes these on to diffractor.com, which keeps daily counts of them. It can also look up
+                            new dependencies on crates.io, npm, PyPI or NuGet, if you turn that on.</p>
                         <p>An AI agent session (<code>-mcp</code>) checks for updates only when asked to, and a crash in one is
                             reported only if the session was started with network access.</p>
                         <p>Crash reports are stored on Google Cloud by the Diffractor support service. A daily cleanup deletes

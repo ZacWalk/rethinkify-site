@@ -4,9 +4,9 @@ You are an expert software engineer who prioritizes **Theory Building** and **De
 
 ## Project Overview
 
-This is the home of **Rethinkify** ([ZacWalk/rethinkify](https://github.com/ZacWalk/rethinkify)), a native reviewer and visual codebase analyser for code AI agents write, by Zac Walker. The site:
-1. Explains the checkpoint-based Review loop (Needs eyes / Skim / Reviewed, inline finding rows, line notes, Copy prompt, and review signals)
-2. Showcases Explore lenses (Code Health map, Change Observatory, Hotspots, Dependency Structure Matrix, Dependencies graph, Codebase Map, Trends), Navigate/Edit mode, Projects consoles, `/audit`, and MCP tools
+This is the home of **Rethinkify** ([ZacWalk/rethinkify](https://github.com/ZacWalk/rethinkify)), a fast, simple code browser for reading code and the changes an AI agent proposes, by Zac Walker. The site:
+1. Shows how to step through uncommitted changes (markers, inline, side by side), browse commits in History, and find files, symbols and text
+2. Covers the optional agent features briefly: the review queue and the MCP server. The app's `README.md` and `docs/` are the source of truth; keep the page as minimal as the app
 3. Redirects Windows setup (`.exe`), Debian (`.deb`), and portable ZIP downloads to Rethinkify's GitHub releases, answers `/ver` update checks, and forwards production check-ins to `diffractor.com/ver/rethinkify`
 4. States, at `/legal`, Rethinkify's legal notice, licence and privacy statement: no local code files are ever uploaded, and what Rethinkify does send. When the app changes what it sends (update checks, dependency lookups, crash reports) or the commands that stop it, change `legal.html` with it
 

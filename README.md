@@ -1,9 +1,8 @@
 # Rethinkify Site
 
-Home of [Rethinkify](https://github.com/ZacWalk/rethinkify), a native reviewer
-and visual codebase analyser for code AI agents write — checkpoint review queue,
-inline quality findings, codebase maps, Change Observatory, dependency graphs,
-hotspots, trends, and MCP tools.
+Home of [Rethinkify](https://github.com/ZacWalk/rethinkify), a fast, simple code
+browser for Windows, Linux and macOS: read code, and look quickly through the
+changes an AI agent made before you commit them.
 
 Live at [rethinkify.com](https://rethinkify.com).
 

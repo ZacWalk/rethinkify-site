@@ -255,33 +255,48 @@ pre code {
     font-size: 0.95rem;
 }
 
-.review-spotlight {
-    margin-top: 1.4rem;
+.browse-row { margin-top: 1.4rem; }
+
+.shortcuts { margin-top: 1.5rem; }
+.shortcuts table {
+    width: 100%;
+    border-collapse: collapse;
 }
-.loop-steps {
-    display: grid;
-    gap: 0.55rem;
-    padding-left: 1.25rem;
-    color: var(--text-secondary);
-}
-.loop-steps li::marker {
+.shortcuts caption {
+    margin-bottom: 0.5rem;
     color: var(--accent-warm);
+    font-size: 1.15rem;
     font-weight: 600;
+    text-align: start;
 }
-.loop-steps strong {
-    color: var(--text-primary);
+.shortcuts th {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-align: start;
+}
+.shortcuts th, .shortcuts td {
+    padding: 0.45rem 0.75rem 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: baseline;
+}
+.shortcuts kbd {
+    display: inline-block;
+    margin-inline-end: 0.35rem;
+    white-space: nowrap;
+}
+.shortcuts p {
+    margin-top: 0.85rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
 }
 
-.review-grid {
-    margin-top: 1.4rem;
-}
-.review-grid h3 {
+.topic-grid { margin-top: 1.4rem; }
+.topic-grid h3 {
     color: var(--accent-warm);
     margin-bottom: 0.55rem;
 }
-.review-grid p + p {
-    margin-top: 0.55rem;
-}
+.topic-grid p + p { margin-top: 0.55rem; }
 
 .downloads-section {
     margin-top: clamp(2.25rem, 4.5vw, 3.25rem);

@@ -48,7 +48,7 @@ class PageTests(unittest.TestCase):
         )
 
     def test_title_and_social_titles_match(self) -> None:
-        expected = "Rethinkify — Visual Codebase Analyser & AI Code Review"
+        expected = "Rethinkify — Fast, Simple Code & Change Browser"
         html = self.response.get_data(as_text=True)
         found = re.search(r"<title>(.*?)</title>", html, re.S)
         assert found is not None
@@ -69,9 +69,9 @@ class PageTests(unittest.TestCase):
             for tag, attrs in self.page.elements
             if tag == "img" and "/static/screenshots/" in str(attrs.get("src"))
         ]
-        self.assertEqual(len(images), 7)
+        self.assertEqual(len(images), 4)
         hero = images[0]
-        self.assertIn("explore-health.png", str(hero.get("src")))
+        self.assertIn("side-by-side.png", str(hero.get("src")))
         self.assertEqual(hero.get("fetchpriority"), "high")
         self.assertNotIn("decoding", hero)
         for image in images:
@@ -275,6 +275,29 @@ class PageTests(unittest.TestCase):
         )
         self.assertEqual(missing.status_code, 404)
 
+    def test_debian_is_offered_only_when_the_release_has_its_package(self) -> None:
+        setup = "rethinkify-1.2.0-windows-x64-setup.exe"
+        with TemporaryDirectory() as folder:
+            published = Path(folder) / "releases.json"
+            for names, debian in (
+                ((setup,), False),
+                ((setup, "rethinkify_1.2.0_amd64.deb"), True),
+            ):
+                with self.subTest(debian=debian):
+                    release = {
+                        "version": "1.2.0",
+                        "tag": "v1.2.0",
+                        "files": {name: {"bytes": 1_000_000} for name in names},
+                    }
+                    published.write_text(
+                        json.dumps({"rethinkify": release}), encoding="utf-8"
+                    )
+                    with patch("web.main._RELEASES", published):
+                        html = self.client.get("/").get_data(as_text=True)
+                    self.assertEqual("Debian amd64" in html, debian)
+                    self.assertEqual("For Windows and Linux." in html, debian)
+                    self.assertIn("Version 1.2.0", html)
+
     def test_structured_data_declares_website_app_and_zac_person_id(self) -> None:
         match = re.search(
             r'<script type="application/ld\+json">\s*(.*?)\s*</script>',
@@ -297,7 +320,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual(
             app_node["softwareHelp"], "https://github.com/ZacWalk/rethinkify/issues"
         )
-        self.assertEqual(len(app_node["screenshot"]), 7)
+        self.assertEqual(len(app_node["screenshot"]), 4)
         for shot_url in app_node["screenshot"]:
             self.assertTrue(
                 shot_url.startswith("https://rethinkify.com/static/screenshots/")
@@ -314,7 +337,6 @@ class PageTests(unittest.TestCase):
         self.assertTrue(release["tag"].startswith("v"))
         extensions = sorted(name.rsplit(".", 1)[1] for name in release["files"])
         self.assertIn("exe", extensions)
-        self.assertIn("deb", extensions)
         for details in release["files"].values():
             self.assertGreater(details["bytes"], 0)
             self.assertRegex(details["sha256"], r"^[0-9a-f]{64}$")
@@ -365,7 +387,7 @@ class PageTests(unittest.TestCase):
             )
             self.assertEqual(
                 [node.text for node in root.iter() if node.tag.endswith("}lastmod")],
-                ["2026-12-11", "2026-12-12"],
+                ["2026-12-31", "2026-12-31"],
             )
             self.assertFalse(
                 any(
@@ -406,14 +428,15 @@ class PageTests(unittest.TestCase):
         for fact in (
             "No local code files are ever uploaded.",
             "Help > Check for Updates",
+            "Rethinkify asks GitHub for its latest release.",
+            "The earlier version 1.0.0 checks for updates at rethinkify.com",
             "rethinkify.com passes these on to diffractor.com",
-            "whether this is its first run",
-            "Review > Check New Dependencies Online",
             "Help > Send Crash Reports",
             "a crash is reported automatically by the next start",
             "older than 30 days",
             "help@diffractor.com",
-            "MIT License",
+            "Mozilla Public License 2.0",
+            "version 1.0.0 was released under the MIT License",
         ):
             with self.subTest(fact=fact):
                 self.assertIn(fact, text)
