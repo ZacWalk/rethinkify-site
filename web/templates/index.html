@@ -1,0 +1,305 @@
+{% import "_site_menu.html" as site_menu %}
+<!DOCTYPE html>
+<html lang="en" data-site="rethinkify">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rethinkify — Visual Codebase Analyser &amp; AI Code Review</title>
+    <meta name="description" content="Review code at the speed AI writes it. Free, open-source desktop app for AI code review, codebase health maps, change impact, and dependency analysis.">
+    <meta name="author" content="Zac Walker">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#15181f">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://rethinkify.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rethinkify">
+    <meta property="og:title" content="Rethinkify — Visual Codebase Analyser &amp; AI Code Review">
+    <meta property="og:description" content="Review AI-written changes, spot weakened tests and complexity spikes, visualise large polyglot codebases, and copy findings back to your agent as a prompt.">
+    <meta property="og:url" content="https://rethinkify.com/">
+    <meta property="og:image" content="https://rethinkify.com{{ static_url('social-card.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Rethinkify visualising a multi-repo codebase by Code Health beside its commit timeline">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rethinkify — Visual Codebase Analyser &amp; AI Code Review">
+    <meta name="twitter:description" content="Review AI-written changes, spot weakened tests and complexity spikes, visualise large polyglot codebases, and copy findings back to your agent as a prompt.">
+    <meta name="twitter:image" content="https://rethinkify.com{{ static_url('social-card.png') }}">
+    <meta name="twitter:image:alt" content="Rethinkify visualising a multi-repo codebase by Code Health beside its commit timeline">
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="{{ static_url('logo.svg') }}" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="{{ static_url('favicon-96.png') }}" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="{{ static_url('apple-touch-icon.png') }}" sizes="180x180">
+    <link rel="stylesheet" href="{{ static_url('rethinkify.css') }}">
+    {{ site_menu.identity_css() }}
+    {{ site_menu.reading_css() }}
+    {{ site_menu.assets() }}
+    {{ site_menu.cards_css() }}
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://rethinkify.com/#website",
+          "name": "Rethinkify",
+          "url": "https://rethinkify.com/",
+          "inLanguage": "en",
+          "about": { "@id": "https://rethinkify.com/#app" },
+          "author": { "@id": "https://zacwalk.com/#zac" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://rethinkify.com/#app",
+          "name": "Rethinkify",
+          "description": "Native reviewer and visual codebase analyser for code AI agents write: checkpoint review queue, inline quality findings, codebase maps, Change Observatory, dependency matrices, hotspots, trends, and MCP tools.",
+          "operatingSystem": "Windows, Linux, macOS",
+          "applicationCategory": "DeveloperApplication",
+          {% if release and release.version %}"softwareVersion": {{ release.version | tojson }},{% endif %}
+          {% if release and release.published_at %}"dateModified": {{ release.published_at | tojson }},{% endif %}
+          {% if release and release.setup %}"downloadUrl": "https://rethinkify.com/rethinkify-setup.exe",{% endif %}
+          "license": "https://opensource.org/licenses/MIT",
+          "url": "https://rethinkify.com/",
+          "image": "https://rethinkify.com{{ static_url('social-card.png') }}",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "author": { "@id": "https://zacwalk.com/#zac" },
+          "publisher": { "@id": "https://zacwalk.com/#zac" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://zacwalk.com/#zac",
+          "name": "Zac Walker",
+          "url": "https://zacwalk.com/"
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="content">
+        <header class="header">
+            <a class="brand" href="/">
+                <img src="{{ static_url('logo.svg') }}" alt="" width="40" height="40">
+                <span>Rethinkify</span>
+            </a>
+            {% call site_menu.navigation() %}
+            <nav aria-label="On this page">
+                <a href="#review">Review</a>
+                <a href="#visualise">Explore</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#downloads">Download</a>
+                <a href="#support">Support</a>
+                <a href="#about">About</a>
+                <a href="https://github.com/ZacWalk/rethinkify">GitHub</a>
+            </nav>
+            {% endcall %}
+        </header>
+
+        <main id="main" tabindex="-1">
+            <section class="hero" aria-labelledby="hero-heading">
+                <p class="hero-eyebrow">Windows, Linux &amp; macOS &middot; C/C++, Rust, C#, TypeScript &amp; Python</p>
+                <h1 id="hero-heading">Review code at the speed<br>AI writes it.</h1>
+                <p class="hero-lede">Rethinkify is a free, open-source desktop app that tracks what changed since you last looked, flags what needs your eyes first (weakened tests, swallowed errors, rising complexity, copied code, and unverified dependencies), visualises codebase health and architecture across large repositories, and hands your notes back to the agent as a prompt.</p>
+                <div class="action-row">
+                    <a class="btn btn-primary" href="#downloads">{% if release %}Download v{{ release.version }}{% else %}Download &amp; releases{% endif %}</a>
+                    <a class="btn btn-secondary" href="https://github.com/ZacWalk/rethinkify">View on GitHub</a>
+                </div>
+                <figure class="hero-figure">
+                    <a class="shot-link" href="{{ static_url('screenshots/explore-health.png') }}">
+                        <picture>
+                            <source srcset="{{ static_url('screenshots/explore-health.webp') }}" type="image/webp">
+                            <img src="{{ static_url('screenshots/explore-health.png') }}"
+                                 alt="Rethinkify Explore view displaying a multi-repository Code Health treemap beside the live Code Timeline, Sidebar Health map, health bands, and detected Projects"
+                                 width="1600" height="1000" fetchpriority="high" decoding="async">
+                        </picture>
+                    </a>
+                    <figcaption>Multi-repo Code Health map (1&ndash;10) beside the live Code Timeline, Sidebar Health map, health bands, 8-week activity, and detected Projects.</figcaption>
+                </figure>
+            </section>
+
+            <section id="review" class="section" aria-labelledby="review-heading">
+                <header class="section-head" data-reading="head">
+                    <h2 id="review-heading">Review what needs your eyes first</h2>
+                    <p class="section-intro">Open the Review queue (<kbd>Ctrl+Shift+G</kbd>) to inspect everything changed since your checkpoint &mdash; grouped into <strong>Needs eyes</strong>, <strong>Skim</strong>, and <strong>Reviewed</strong> &mdash; while Git stays strictly read-only.</p>
+                </header>
+                <div class="feature-row review-spotlight">
+                    <a class="shot-link" href="{{ static_url('screenshots/review-queue.png') }}">
+                        <picture>
+                            <source srcset="{{ static_url('screenshots/review-queue.webp') }}" type="image/webp">
+                            <img src="{{ static_url('screenshots/review-queue.png') }}"
+                                 alt="Rethinkify Review queue showing files grouped by Needs eyes beside an editor displaying inline finding rows explaining complexity, function length, and nesting over the line"
+                                 width="1600" height="1000" loading="lazy" decoding="async">
+                        </picture>
+                    </a>
+                    <div class="feature-copy">
+                        <h3>The closed-loop AI review</h3>
+                        <ol class="loop-steps">
+                            <li><strong>Follow the agent live</strong> &mdash; watches disk and reads Git against your checkpoint without ever writing to Git.</li>
+                            <li><strong>See why a line needs a look</strong> &mdash; findings open on a row above their line in the editor and side-by-side diff; <kbd>F8</kbd> steps through every finding.</li>
+                            <li><strong>Leave line notes &amp; advance</strong> &mdash; press <kbd>Space</kbd> to mark reviewed and open the next file, or <kbd>F</kbd> / <kbd>Ctrl+Shift+N</kbd> to write a note on a line.</li>
+                            <li><strong>Copy prompt &amp; set checkpoint</strong> &mdash; <em>Copy prompt</em> puts your notes and remaining findings on the clipboard for the agent; <em>Set checkpoint</em> baselines its next turn.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="review-grid" data-reading="grid">
+                    <article data-reading="panel">
+                        <h3>Functions &amp; complexity</h3>
+                        <p>Flags functions whose Cognitive Complexity jumped, new or growing functions past 80 lines or 4 levels of nesting, hollowed bodies cut down to stubs, and <code>todo!()</code> / <code>unimplemented!()</code> placeholders.</p>
+                    </article>
+                    <article data-reading="panel">
+                        <h3>Weakened tests</h3>
+                        <p>Catches deleted test files, removed assertions, skipped tests, loosened matchers, edited expectations, assertion-free or mock-heavy tests, and test-only special cases &mdash; while recognising tests that moved.</p>
+                    </article>
+                    <article data-reading="panel">
+                        <h3>Errors, copies &amp; dependencies</h3>
+                        <p>Spots swallowed errors, masked secrets, linter suppressions, 6+ line blocks copied from elsewhere in the workspace, and new manifest dependencies &mdash; with opt-in crates.io, npm, PyPI, and NuGet checks for unverified packages. <a href="https://github.com/ZacWalk/rethinkify/blob/master/docs/review.md">Read all review signals</a>.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="visualise" class="section" aria-labelledby="visualise-heading">
+                <header class="section-head" data-reading="head">
+                    <h2 id="visualise-heading">Visualise structure, change impact, and drift</h2>
+                    <p class="section-intro">Press <kbd>F4</kbd> from any file to open full-window Explore &mdash; cross-linked lenses beside a live Code Timeline, built straight from source with zero persistent disk cache.</p>
+                </header>
+                <ol class="feature-list">
+                    {% for shot, title, summary, detail, alt in [
+                        ('explore-changes',
+                         'Trace change impact before you merge',
+                         'Change Observatory replaces flat alphabetical diffs with a 3-column causal flow: Changed Core, Changed Logic, and Blast Radius & Tests.',
+                         'A briefing strip summarises files changed since the baseline, complexity added, review findings, untouched 1-hop callers, duplicate blocks, missing tests, and hotspot health.',
+                         'Change Observatory showing Changed Core, Changed Logic, and Blast Radius & Tests columns under a workspace briefing strip'),
+                        ('explore-hotspots',
+                         'Spot complexity hotspots while they are still small',
+                         'Plot Cognitive Complexity against Git churn to see which files are both hard to reason about and changing constantly.',
+                         'The Top Refactor Targets table ranks the riskiest files and jumps straight to each file\'s worst function on a single click.',
+                         'Hotspots lens plotting Cognitive Complexity against Git churn with a clickable Top Refactor Targets table underneath'),
+                        ('explore-dsm',
+                         'Audit dependencies and catch cycles early',
+                         'Switch to a Kahn-sorted Dependency Structure Matrix (DSM) to verify clean layering across modules.',
+                         'Exact Tarjan cycle detection and Lakos NCCD coupling scores light circular dependencies in red above the diagonal before quick edits tangle your architecture.',
+                         'Dependency Structure Matrix showing lower-triangular module layering with Lakos NCCD coupling score and cycle count'),
+                        ('explore-deps',
+                         'See repository, include, and target graphs clearly',
+                         'Inspect multi-repo dependency graphs, #include and import graphs across all five languages, and merged CMake, Cargo, and .NET build targets.',
+                         'Right-click any node to pivot a focused 1-hop neighborhood showing incoming dependents in amber and outgoing dependencies in blue.',
+                         'Dependencies lens showing a multi-repository dependency graph connecting shared libraries and desktop applications'),
+                        ('explore-map',
+                         'Orient across workspaces and watch weekly Trends',
+                         'A detail-culled squarified treemap lays out repositories, folders, and files by Language, Churn Heat, Code Health, Git changes, or Review Findings.',
+                         'Switch to Explore\'s Trends lens to track week-by-week complexity added versus removed, long functions, duplicate blocks, test assertions, and 21-day early churn.',
+                         'Codebase Map showing a multi-repository squarified language treemap alongside the Code Timeline and scrollable minimap')
+                    ] %}
+                    <li class="feature-row">
+                        <a class="shot-link" href="{{ static_url('screenshots/' ~ shot ~ '.png') }}">
+                            <picture>
+                                <source srcset="{{ static_url('screenshots/' ~ shot ~ '.webp') }}" type="image/webp">
+                                <img src="{{ static_url('screenshots/' ~ shot ~ '.png') }}"
+                                     alt="{{ alt }}" width="1600" height="1000" loading="lazy" decoding="async">
+                            </picture>
+                        </a>
+                        <div class="feature-copy">
+                            <h3>{{ title }}</h3>
+                            <p>{{ summary }}</p>
+                            <p class="feature-detail">{{ detail }}</p>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+            <section id="workflow" class="section" aria-labelledby="workflow-heading">
+                <header class="section-head" data-reading="head">
+                    <h2 id="workflow-heading">Fast navigation, real consoles, and one model for agents</h2>
+                    <p class="section-intro">Built in C++23 on <a href="https://github.com/ZacWalk/libdesktop">libdesktop</a> with no language server, no persistent disk index cache, and nothing hidden.</p>
+                </header>
+                <div class="review-grid" data-reading="grid">
+                    <article data-reading="panel">
+                        <h3>Navigate first, edit when needed</h3>
+                        <p>The editor opens in <strong>Navigate</strong> mode: text cannot accidentally change, and every symbol is a clickable link between uses, definitions, and declarations, with Back/Forward history across every jump.</p>
+                        <p>Press <kbd>Ctrl+Shift+E</kbd> for <strong>Edit</strong>. Parallel polyglot indexing handles 60,000+ files in seconds for instant Go to Definition, Find References, Go to Test, and search.</p>
+                    </article>
+                    <article data-reading="panel">
+                        <h3>Projects in your own console</h3>
+                        <p>Each project in the folder &mdash; <code>dd</code>, <code>just</code>, <code>make</code>, CMake, Cargo, .NET, Node, and Python &mdash; appears as a row above the file tree.</p>
+                        <p><strong>Run</strong>, <strong>Build</strong>, <strong>Test</strong>, and <strong>Console</strong> launch in Windows Terminal, PowerShell, or your system terminal. Nothing executes merely because you opened a folder.</p>
+                    </article>
+                    <article data-reading="panel">
+                        <h3>MCP server &amp; CLI <code>/audit</code></h3>
+                        <p>Run <code>rethinkify-64 -mcp</code> with VS Code, GitHub Copilot CLI, Claude Desktop, or Cursor to share the same <code>review</code>, <code>change_briefing</code>, <code>code_quality</code>, and <code>projects</code> tools.</p>
+                        <p>Or run <code>rethinkify-64 /audit</code> (and <code>/audit-json</code>) over recent Git commits to see what agent commits carried across history.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="downloads" class="downloads-section" aria-labelledby="downloads-heading">
+                <h2 id="downloads-heading">Download Rethinkify</h2>
+                {% if release %}
+                <p>Download for Windows 10 or 11 (64-bit) or Debian amd64. Releases are hosted on GitHub.</p>
+                <div class="download-card">
+                    <div>
+                        <h3>Rethinkify <span class="version-tag">Version {{ release.version }}{% if release.published_at %} &middot; {{ release.published_at }}{% endif %}</span></h3>
+                        <p>Native C++23 builds for Windows and Linux. macOS can build from source.</p>
+                    </div>
+                    <div class="download-links">
+                        {% if release.setup %}
+                        <a class="btn btn-primary" href="{{ release.setup.href }}" download>Download setup (.exe, {{ release.setup.megabytes }}&nbsp;MB)</a>
+                        {% endif %}
+                        {% if release.zip %}
+                        <a class="btn btn-secondary" href="{{ release.zip.href }}" download>Portable ZIP ({{ release.zip.megabytes }}&nbsp;MB)</a>
+                        {% endif %}
+                        {% if release.deb %}
+                        <a class="btn btn-secondary" href="{{ release.deb.href }}" download>Debian amd64 (.deb, {{ release.deb.megabytes }}&nbsp;MB)</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="download-footnote"><a href="https://github.com/ZacWalk/rethinkify/releases">All releases and source code on GitHub</a> &middot; <a href="https://github.com/ZacWalk/rethinkify/issues">Support &amp; issue tracker</a></p>
+                {% else %}
+                <p>The first Windows and Debian packages will download directly from GitHub Releases here once published.</p>
+                <div class="action-row">
+                    <a class="btn btn-primary" href="https://github.com/ZacWalk/rethinkify/releases">Watch GitHub Releases</a>
+                    <a class="btn btn-secondary" href="https://github.com/ZacWalk/rethinkify#building">Build from source</a>
+                </div>
+                <div class="build-notes">
+                    <h3>Build it today from source</h3>
+                    <p>Windows (Visual Studio Desktop C++ workload) or Linux / macOS (CMake &amp; Ninja):</p>
+                    <pre><code>.\dd.ps1 build                     # Windows (Debug and Release)
+cmake --preset linux-release &amp;&amp; cmake --build --preset linux-release</code></pre>
+                </div>
+                {% endif %}
+            </section>
+
+            <section id="about" class="section about-section" aria-labelledby="about-heading">
+                <header class="section-head" data-reading="head">
+                    <h2 id="about-heading">About &amp; support</h2>
+                </header>
+                <p><a href="https://zacwalk.com/" rel="author">Zac Walker</a> builds Rethinkify in C++23 on <a href="https://github.com/ZacWalk/libdesktop">libdesktop</a>. The source code is open under the <a href="https://github.com/ZacWalk/rethinkify/blob/master/LICENSE">MIT License</a>.</p>
+                <p id="support">For support, questions, or to report a bug, visit the <a href="https://github.com/ZacWalk/rethinkify/issues">Rethinkify issue tracker on GitHub</a>.</p>
+                <ul class="about-links">
+                    <li><a href="https://github.com/ZacWalk/rethinkify">Source code on GitHub</a></li>
+                    <li><a href="https://github.com/ZacWalk/rethinkify/blob/master/docs/review.md">What the review looks for</a></li>
+                    <li><a href="https://github.com/ZacWalk/rethinkify/blob/master/docs/design.md">Architecture &amp; design notes</a></li>
+                    <li><a href="https://github.com/ZacWalk/rethinkify/blob/master/docs/mcp.md">MCP server documentation</a></li>
+                </ul>
+            </section>
+
+            <section id="my-sites" class="section" aria-labelledby="my-sites-heading">
+                <h2 id="my-sites-heading">My other sites</h2>
+                {% with site_to_replace = 'rethinkify' %}
+                    {% include '_site_cards.html' %}
+                {% endwith %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /health
+Disallow: /ver
+
+Sitemap: https://rethinkify.com/sitemap.xml

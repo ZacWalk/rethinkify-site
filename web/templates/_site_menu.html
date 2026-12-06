@@ -1,0 +1,29 @@
+{% macro identity_css() -%}
+<link rel="stylesheet" href="{{ url_for('static', filename='site-cards/identity-v1.css', v='496b7c38d3') }}">
+{%- endmacro %}
+
+{% macro reading_css() -%}
+<link rel="stylesheet" href="{{ url_for('static', filename='reading/v1.css', v='c6612f13c2') }}">
+{%- endmacro %}
+
+{% macro cards_css() -%}
+<link rel="stylesheet" href="{{ url_for('static', filename='site-cards/v5.css', v='0a7737eedd') }}">
+{%- endmacro %}
+
+{% macro assets() -%}
+<link rel="stylesheet" href="{{ url_for('static', filename='site-menu/v1.css', v='6a745e0f46') }}">
+<script defer src="{{ url_for('static', filename='site-menu/v1.js', v='10b4ba3136') }}"></script>
+{%- endmacro %}
+
+{% macro navigation(open_by_default=true) -%}
+<details data-site-menu{% if open_by_default %} open{% endif %}>
+    <summary>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false">
+            <path d="M2 4h14 M2 9h14 M2 14h14"/>
+            <path d="m3 3 12 12 M15 3 3 15"/>
+        </svg>
+        Menu
+    </summary>
+    {{ caller() }}
+</details>
+{%- endmacro %}
