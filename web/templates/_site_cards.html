@@ -3,6 +3,8 @@
    'Windows and Linux desktop app to view, tag and search photos and videos.'),
   ('64ready', '64Ready', 'https://64ready.com/', '64ready.com', '64ready-logo.svg', 392, 499,
    'Online JavaScript Commodore 64 emulator. Run programs or watch the hardware at work, all in the browser.'),
+  ('imagewalker', 'ImageWalker', 'https://imagewalker.com/', 'imagewalker.com', 'imagewalker-logo.svg', 32, 32,
+   'Minimal photo and video browser for Windows and Linux. Opens any folder as it is, with no index to build.'),
   ('alphagalactica', 'Alpha Galactica', 'https://alphagalactica.com/', 'alphagalactica.com', 'alpha-galactica-logo.svg', 512, 512,
    'Independent research on technology stocks, the themes behind them and what changed in the market.'),
   ('oldthinkpad', 'OldThinkPad', 'https://oldthinkpad.com/', 'oldthinkpad.com', 'oldthinkpad-701c.webp', 320, 320,
@@ -19,7 +21,7 @@
     <li class="site-card" data-site="{{ theme }}">
       <a class="site-card-link" href="{{ href }}" aria-labelledby="site-card-{{ theme }}-title">
         <div class="site-card-image">
-          <img src="{{ url_for('static', filename=art_dir ~ '/' ~ image, v={'diffractor': '7519eecde1', '64ready': '434aad57e9', 'alphagalactica': 'c5bc8a0bce', 'oldthinkpad': 'ff6617308b', 'rethinkify': '4e13237b0a', 'zacwalk': '74a1f1d777'}[theme]) }}" alt="{{ name }} artwork"
+          <img src="{{ url_for('static', filename=art_dir ~ '/' ~ image, v={'diffractor': '7519eecde1', '64ready': '434aad57e9', 'imagewalker': '6cadcec59e', 'alphagalactica': 'c5bc8a0bce', 'oldthinkpad': 'ff6617308b', 'rethinkify': 'f8047e7083', 'zacwalk': '74a1f1d777'}[theme]) }}" alt="{{ name }} artwork"
                width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async">
         </div>
         <div class="site-card-body">

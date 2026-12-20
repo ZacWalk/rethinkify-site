@@ -8,6 +8,7 @@ This is the home of **Rethinkify** ([ZacWalk/rethinkify](https://github.com/ZacW
 1. Explains the checkpoint-based Review loop (Needs eyes / Skim / Reviewed, inline finding rows, line notes, Copy prompt, and review signals)
 2. Showcases Explore lenses (Code Health map, Change Observatory, Hotspots, Dependency Structure Matrix, Dependencies graph, Codebase Map, Trends), Navigate/Edit mode, Projects consoles, `/audit`, and MCP tools
 3. Redirects Windows setup (`.exe`), Debian (`.deb`), and portable ZIP downloads to Rethinkify's GitHub releases, answers `/ver` update checks, and forwards production check-ins to `diffractor.com/ver/rethinkify`
+4. States, at `/legal`, Rethinkify's legal notice, licence and privacy statement: no local code files are ever uploaded, and what Rethinkify does send. When the app changes what it sends (update checks, dependency lookups, crash reports) or the commands that stop it, change `legal.html` with it
 
 **Live URL:** rethinkify.com
 
@@ -16,7 +17,7 @@ This is the home of **Rethinkify** ([ZacWalk/rethinkify](https://github.com/ZacW
 - **Platform:** Google App Engine (Python 3.13 Standard Environment)
 - **Framework:** Flask
 - **Templating:** Jinja2 (via Flask)
-- **Styling:** Modern CSS with custom properties derived from `web/static/logo.svg`
+- **Styling:** Modern CSS with custom properties in `web/static/rethinkify.css`
 
 ## Project Structure
 
@@ -29,11 +30,12 @@ web/
 ├── static/            # Stylesheet, logo.svg, social-card.png, screenshots (WebP + PNG), shared site components
 └── templates/
     ├── index.html     # Single-page Jinja2 template
+    ├── legal.html     # Legal notice, licence and privacy statement
     └── error.html     # 404 / 500 error page
 tools/
 └── sync-releases.ps1  # Writes web/releases.json from the latest published GitHub release
 test/
-├── test_pages.py      # Page structure, SEO, JSON-LD, images, security, and download tests
+├── test_pages.py      # Page structure, SEO, JSON-LD, images, security, download, and legal-page tests
 └── test_ver.py        # /ver update-check and /rethinkify-setup.exe redirect tests
 ```
 
@@ -46,10 +48,10 @@ test/
 
 ## Design System
 
-- Palette tokens in `web/static/rethinkify.css` come directly from `web/static/logo.svg` (`#15181f` / `#222730` dark slate surfaces, `#38404e` rim borders, `#62b8ff` / `#2a7ae8` blue primary accents, and `#ffa848` / `#eb6624` warm orange highlights).
+- Palette tokens in `web/static/rethinkify.css` use `#15181f` / `#222730` dark slate surfaces, `#38404e` rim borders, `#62b8ff` / `#2a7ae8` blue primary accents, and `#ffa848` / `#eb6624` warm amber highlights.
 - Short hero and section introductions stay unframed like captions; longer topic blocks use `data-reading="panel"` via the shared portfolio reading stylesheet.
 - Shared components (`_site_cards.html`, `_site_menu.html`, `static/site-cards/*`, `static/site-menu/*`, `static/reading/*`) are maintained in `../zacwalk/web/` and synced with `..\tools\sync_site_cards.ps1`.
-- `web/static/logo.svg` is the upstream brand mark copied into the shared site cards by `..\tools\sync_site_cards.ps1`.
+- `web/static/logo.svg` (copied from `C:\code\apps\rethinkify\src\res\logo.svg`) is the upstream brand mark copied into the shared site cards by `..\tools\sync_site_cards.ps1`.
 
 ## Local Development
 

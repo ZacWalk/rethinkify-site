@@ -123,16 +123,23 @@ ul.site-grid {
   color: var(--site-card-ink);
 }
 
+/* Two to a row, each picture beside its words. The grid is a size container because its width
+   differs from site to site. */
 @media (min-width: 721px) {
   ul.site-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    container: site-grid / inline-size;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
   .site-grid .site-card {
-    grid-column: span 2;
+    grid-column: span 6;
   }
+}
 
-  .site-grid .site-card:nth-child(-n + 2) {
+/* Where four fit across (zacwalk.com's 53rem column is the narrowest that should), the first two
+   cards lead and the rest sit below them, four to a row. */
+@container site-grid (min-width: 52rem) {
+  .site-grid .site-card:nth-child(n + 3) {
     grid-column: span 3;
   }
 

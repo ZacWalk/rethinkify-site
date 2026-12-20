@@ -1,0 +1,101 @@
+{% import "_site_menu.html" as site_menu %}
+<!DOCTYPE html>
+<html lang="en" data-site="rethinkify">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal &amp; Privacy | Rethinkify</title>
+    <meta name="description" content="Rethinkify's legal notice, licence and privacy statement: no code files are ever uploaded, and what Rethinkify does send over the internet.">
+    <link rel="canonical" href="https://rethinkify.com/legal">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rethinkify">
+    <meta property="og:title" content="Legal &amp; Privacy | Rethinkify">
+    <meta property="og:description" content="Rethinkify's legal notice, licence and privacy statement: no code files are ever uploaded, and what Rethinkify does send over the internet.">
+    <meta property="og:url" content="https://rethinkify.com/legal">
+    <meta name="twitter:title" content="Legal &amp; Privacy | Rethinkify">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="{{ static_url('logo.svg') }}" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="{{ static_url('rethinkify.css') }}">
+    {{ site_menu.identity_css() }}
+    {{ site_menu.reading_css() }}
+    {{ site_menu.assets() }}
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="content">
+        <header class="header">
+            <a class="brand" href="/">
+                <img src="{{ static_url('logo.svg') }}" alt="" width="40" height="40">
+                <span>Rethinkify</span>
+            </a>
+            {% call site_menu.navigation() %}
+            <nav aria-label="Site">
+                <a href="/#downloads">Download</a>
+                <a href="/#about">About</a>
+                <a href="https://github.com/ZacWalk/rethinkify">GitHub</a>
+            </nav>
+            {% endcall %}
+        </header>
+
+        <main id="main" tabindex="-1">
+            <section class="section about-section" aria-labelledby="legal-heading">
+                <header class="section-head" data-reading="head">
+                    <h1 id="legal-heading">Legal &amp; Privacy</h1>
+                </header>
+                <div data-reading="stack">
+                    <section data-reading="panel" aria-labelledby="notice-heading">
+                        <h2 id="notice-heading">Legal notice</h2>
+                        <p>rethinkify.com is operated by <a href="https://zacwalk.com/" rel="author">Zac Walker</a>. It offers
+                            Rethinkify for download from <a href="https://github.com/ZacWalk/rethinkify/releases">Rethinkify's
+                            GitHub releases</a>.</p>
+                        <p>Rethinkify is free software. Its source code is published under the
+                            <a href="https://github.com/ZacWalk/rethinkify/blob/master/LICENSE">MIT License</a> and is provided
+                            as is, without warranty of any kind. It links <a href="https://github.com/ZacWalk/libdesktop">libdesktop</a>,
+                            under the Mozilla Public License 2.0; the
+                            <a href="https://github.com/ZacWalk/rethinkify#license">License section of its README</a> lists the
+                            rest.</p>
+                    </section>
+
+                    <section data-reading="panel" aria-labelledby="privacy-heading">
+                        <h2 id="privacy-heading">Privacy</h2>
+                        <p>No local code files are ever uploaded. Rethinkify reads and reviews your projects on your computer.
+                            Personal information is not sold or traded.</p>
+                        <p>Rethinkify connects to the internet only for these:</p>
+                        <ul>
+                            <li><b>Update checks</b> &mdash; each time it starts, Rethinkify asks GitHub for its latest release,
+                                and <b>Help &gt; Check for Updates</b> asks again. The request says nothing about you or your
+                                projects.</li>
+                            <li><b>New dependencies</b> &mdash; only while <b>Review &gt; Check New Dependencies Online</b> is on,
+                                which it is not unless you turn it on, the names of the dependencies a change adds are looked up
+                                on crates.io, npm, PyPI or NuGet.</li>
+                            <li><b>Crash reports</b> &mdash; while <b>Help &gt; Send Crash Reports</b> is on, as it is unless you
+                                turn it off, a crash is reported automatically by the next start, to the Diffractor support
+                                service at diffractor.com. A report holds what crashed and where, the Rethinkify release, the
+                                operating system's version, an identifier made from your account name, the log of the session
+                                that crashed and, on Windows, a minidump: the program's stacks and global data at the moment it
+                                crashed. No code files are sent with it, but the log names files and folders, and the minidump
+                                can hold fragments of what Rethinkify was reading when it crashed, so a report should not be
+                                assumed to be anonymous. Your account name is taken out of the file paths in the report and the
+                                log.</li>
+                        </ul>
+                        <p>An AI agent session (<code>-mcp</code>) checks for updates only when asked to, and a crash in one is
+                            reported only if the session was started with network access.</p>
+                        <p>Crash reports are stored on Google Cloud by the Diffractor support service. A daily cleanup deletes
+                            them, with their attachments, once they are older than 30 days. To have a report deleted sooner, or
+                            for any privacy question, email <a href="mailto:help@diffractor.com">help@diffractor.com</a> with the
+                            approximate date of the crash. Uninstalling Rethinkify does not delete reports already sent.</p>
+                    </section>
+
+                    <section data-reading="panel" aria-labelledby="site-heading">
+                        <h2 id="site-heading">This website</h2>
+                        <p>rethinkify.com sets no cookies and uses no analytics or advertising. Downloads come from GitHub,
+                            whose <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy
+                            statement</a> applies to them, as it does to the update checks.</p>
+                    </section>
+                </div>
+                <p><a href="/">Back to Rethinkify</a></p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
