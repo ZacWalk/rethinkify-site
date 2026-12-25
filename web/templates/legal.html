@@ -62,9 +62,12 @@
                             Personal information is not sold or traded.</p>
                         <p>Rethinkify connects to the internet only for these:</p>
                         <ul>
-                            <li><b>Update checks</b> &mdash; each time it starts, Rethinkify asks GitHub for its latest release,
-                                and <b>Help &gt; Check for Updates</b> asks again. The request says nothing about you or your
-                                projects.</li>
+                            <li><b>Update checks</b> &mdash; each time it starts, and when you choose
+                                <b>Help &gt; Check for Updates</b>, Rethinkify asks rethinkify.com whether a newer release is
+                                out, sending its version, whether this is its first run, and the operating system and its
+                                release, the processor architecture and how Rethinkify was installed. rethinkify.com passes
+                                these on to diffractor.com, which keeps daily counts of them. Nothing about your projects or
+                                code is sent.</li>
                             <li><b>New dependencies</b> &mdash; only while <b>Review &gt; Check New Dependencies Online</b> is on,
                                 which it is not unless you turn it on, the names of the dependencies a change adds are looked up
                                 on crates.io, npm, PyPI or NuGet.</li>
@@ -90,7 +93,7 @@
                         <h2 id="site-heading">This website</h2>
                         <p>rethinkify.com sets no cookies and uses no analytics or advertising. Downloads come from GitHub,
                             whose <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">privacy
-                            statement</a> applies to them, as it does to the update checks.</p>
+                            statement</a> applies to them.</p>
                     </section>
                 </div>
                 <p><a href="/">Back to Rethinkify</a></p>

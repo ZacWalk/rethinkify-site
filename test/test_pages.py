@@ -406,6 +406,8 @@ class PageTests(unittest.TestCase):
         for fact in (
             "No local code files are ever uploaded.",
             "Help > Check for Updates",
+            "rethinkify.com passes these on to diffractor.com",
+            "whether this is its first run",
             "Review > Check New Dependencies Online",
             "Help > Send Crash Reports",
             "a crash is reported automatically by the next start",
